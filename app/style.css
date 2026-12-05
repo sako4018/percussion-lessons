@@ -95,11 +95,11 @@ button:disabled { cursor: default; opacity: 0.4; }
   border: 2px solid var(--line); background: #fff; min-width: 0; width: 100%;
 }
 .name-input:focus { outline: none; border-color: var(--accent); }
-.add-student { display: flex; justify-content: center; gap: 10px; max-width: 480px; margin: 28px auto 0; }
-.add-student .primary { white-space: nowrap; }
 .student-error { text-align: center; min-height: 24px; }
-.guest-entry { text-align: center; margin-top: 8px; }
-.guest-entry p { margin-top: 8px; }
+.login-form { display: flex; justify-content: center; gap: 10px; max-width: 480px; margin: 0 auto; }
+.login-form .primary { white-space: nowrap; }
+.login-extra { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.login-hint { text-align: center; margin-top: 12px; }
 
 /* Списък с уроци; --lesson е цветът на раздела (задава се от app.js) */
 .section { margin-bottom: 34px; }

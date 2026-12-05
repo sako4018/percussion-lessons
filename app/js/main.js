@@ -50,14 +50,10 @@ function showLoadError(error) {
   appEl.innerHTML = `<p class="error">Не мога да заредя уроците: ${esc(error.message)}</p>`;
 }
 
-// Отваряме последно избрания ученик; ако няма такъв – екрана „Кой свири?“
+// При всяко отваряне първо питаме за име (или гост)
 async function showFirstScreen() {
-  const last = await loadStudents();
-  if (last && hasStudent(last)) {
-    await selectStudent(last);
-  } else {
-    go("students");
-  }
+  await loadStudents();
+  go("students");
 }
 
 async function init() {

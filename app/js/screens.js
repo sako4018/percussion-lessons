@@ -60,7 +60,7 @@ function studentBar() {
 // Оживява бутона „Смени ученик“, ако го има на екрана
 function bindStudentBar() {
   const button = $("[data-change-student]");
-  if (button) button.onclick = () => go("students", { editing: null, deleting: null, studentError: "" });
+  if (button) button.onclick = () => go("students", { studentError: "" });
 }
 
 // Отваря урок с дадения номер от първия му пример
