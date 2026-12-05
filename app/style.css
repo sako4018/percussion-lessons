@@ -131,6 +131,13 @@ button:disabled { cursor: default; opacity: 0.4; }
 @media (max-width: 720px) { .list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 440px) { .list { grid-template-columns: 1fr; } }
 
+/* Тикчета за напредъка в списъка с уроци */
+.tick {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: #34c759; color: #fff; font-size: 22px; font-weight: 800;
+}
+.hero .progress-line { font-weight: 700; margin-top: 8px; }
+
 /* Урок */
 .panel { background: var(--card); border-radius: 20px; padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
 

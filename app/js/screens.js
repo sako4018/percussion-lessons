@@ -107,12 +107,39 @@ function renderHome() {
 
 /* ---------- Списък с уроци ---------- */
 
+// Колко примера от урока е изсвирил избраният ученик
+function doneInLesson(lesson, lessonIndex) {
+  let count = 0;
+  for (let i = 0; i < lesson.examples.length; i++) {
+    if (state.stars[lessonIndex + "/" + i]) count++;
+  }
+  return count;
+}
+
+// Едно ✓ в кутията на урока, когато са изсвирени всичките му примери
+function tickHtml(lesson, lessonIndex) {
+  if (doneInLesson(lesson, lessonIndex) < lesson.examples.length) return "";
+  return `<span class="tick">✓</span>`;
+}
+
+// Ред под заглавието: докъде е стигнал ученикът
+function progressText(instrument) {
+  if (!state.student && !state.guest) return "";
+  let finished = 0;
+  for (let i = 0; i < instrument.lessons.length; i++) {
+    const lesson = instrument.lessons[i];
+    if (doneInLesson(lesson, i) === lesson.examples.length) finished++;
+  }
+  return `Завършени уроци: ${finished} от ${instrument.lessons.length}`;
+}
+
 function lessonRowHtml(lesson, lessonIndex) {
   return `
         <button class="row" data-lesson="${lessonIndex}">
           <span class="badge">${lessonIndex + 1}</span>
           <span class="row-title">${esc(lesson.title)}</span>
           <div class="row-notes"></div>
+          ${tickHtml(lesson, lessonIndex)}
         </button>`;
 }
 
@@ -157,6 +184,7 @@ function instrumentHtml(instrument, hasBackButton) {
     <header class="hero">
       <h1>${esc(instrument.name)}</h1>
       <p class="muted">${esc(instrument.subtitle)}</p>
+      <p class="progress-line">${progressText(instrument)}</p>
     </header>
     ${allSectionsHtml(instrument)}`;
 }
