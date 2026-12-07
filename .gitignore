@@ -6,3 +6,4 @@ progress.json
 .DS_Store
 progress.db
 progress.sql
+.venv-songs/
