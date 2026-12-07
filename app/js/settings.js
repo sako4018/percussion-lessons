@@ -28,11 +28,21 @@ const SECTIONS = [
   { from: 40, title: "Двувременна триола, секстола и групи" },
 ];
 
+// Ключът на отметката за пример от урок. Готовите уроци се броят по ред,
+// а моите имат свой постоянен номер (progressId).
+function starKey(lesson, lessonIndex, exampleIndex) {
+  const number = lesson.progressId === undefined ? lessonIndex : lesson.progressId;
+  return number + "/" + exampleIndex;
+}
+
+// цветът на раздела „Моите уроци“
+const CUSTOM_COLOR = "#0c8599";
+
 // Всичко, което програмата помни, докато работи
 const state = {
   data: null,        // уроците, заредени от lessons.json
   api: null,         // къде се пазят учениците: Python в програмата, browser-api.js в браузър
-  view: "home",      // кой екран е отворен: "students", "home", "instrument" или "practice"
+  view: "home",      // кой екран е отворен: "students", "home", "instrument", "practice", "editor", "generator", "record", "calibrate" или "song"
   student: null,     // името на избрания ученик (null = още не е избран или е гост)
   guest: false,      // влязъл като гост – отметките не се записват
   students: [],      // всички ученици: { name, done } (done = брой изсвирени примери)
@@ -48,6 +58,10 @@ const state = {
   mode: "auto",      // "auto" = минава такт по такт сам, "manual" = повтаря такта, учителят сменя
   metronome: true,
   sound: true,       // звукът на барабанчето (метрономът си има отделен ключ)
+  ball: true,        // топчето и кръгчето при удар
+  colors: true,      // изсвирената нота да свети
+  countIn: true,     // един такт отброяване преди свиренето
+  party: true,       // конфети, „Браво“ и мигащият бутон
   stars: {},         // напредъкът на избрания ученик: "урок/пример" -> true, ако е свирен докрай
 };
 
@@ -103,8 +117,9 @@ function sectionOfLesson(lessonIdx) {
 
 // Цветът и формата на топчето за даден урок
 function lessonLook(lessonIdx) {
+  const isCustom = getInstrument().lessons[lessonIdx].customId !== undefined;
   return {
-    color: sectionColor(sectionOfLesson(lessonIdx)),
+    color: isCustom ? CUSTOM_COLOR : sectionColor(sectionOfLesson(lessonIdx)),
     shape: SHAPES[lessonIdx % SHAPES.length],
   };
 }

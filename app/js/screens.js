@@ -28,12 +28,19 @@ const FIGURE_METER_EXTRA_WIDTH = 60;
 // Сменя екрана. patch са промени по state, които се правят преди рисуването.
 function go(view, patch) {
   stop();
+  leaveMic();
+  leaveSong();
   Object.assign(state, patch || {});
   state.view = view;
   if (view === "students") renderStudents();
   if (view === "home") renderHome();
   if (view === "instrument") renderInstrument();
   if (view === "practice") renderPractice();
+  if (view === "editor") renderEditor();
+  if (view === "generator") renderGenerator();
+  if (view === "record") renderRecord();
+  if (view === "calibrate") renderCalibrate();
+  if (view === "song") renderSong();
   window.scrollTo(0, 0);
 }
 
@@ -111,7 +118,7 @@ function renderHome() {
 function doneInLesson(lesson, lessonIndex) {
   let count = 0;
   for (let i = 0; i < lesson.examples.length; i++) {
-    if (state.stars[lessonIndex + "/" + i]) count++;
+    if (state.stars[starKey(lesson, lessonIndex, i)]) count++;
   }
   return count;
 }
@@ -150,10 +157,34 @@ function sectionEnd(sectionIndex, lessonCount) {
   return lessonCount;
 }
 
+// Колко са готовите уроци (моите стоят след тях)
+function builtInCount(instrument) {
+  let count = 0;
+  for (const lesson of instrument.lessons) {
+    if (lesson.customId === undefined) count++;
+  }
+  return count;
+}
+
+// Разделът „Моите уроци“ с бутона за нов урок. Редакторът го има само в програмата на Mac.
+function customSectionHtml(instrument) {
+  if (!canEditLessons()) return "";
+  let rowsHtml = "";
+  for (let i = builtInCount(instrument); i < instrument.lessons.length; i++) {
+    rowsHtml += lessonRowHtml(instrument.lessons[i], i);
+  }
+  return `
+      <section class="section" style="--lesson:${CUSTOM_COLOR}">
+        <h2 class="section-title">Моите уроци</h2>
+        <p><button class="primary" data-new-lesson>+ Нов урок</button> <button class="pill" data-generate>Генерирай урок</button> <button class="pill" data-record>Запиши с микрофон</button> <button class="pill" data-song>От песен</button> <button class="back" data-calibrate>Настрой микрофона</button></p>
+        <div class="list">${rowsHtml}</div>
+      </section>`;
+}
+
 // Връща "" за празен раздел
 function sectionHtml(instrument, sectionIndex) {
   const section = SECTIONS[sectionIndex];
-  const lessonCount = instrument.lessons.length;
+  const lessonCount = builtInCount(instrument);
   const end = sectionEnd(sectionIndex, lessonCount);
   if (section.from >= end) return "";
 
@@ -173,7 +204,7 @@ function allSectionsHtml(instrument) {
   for (let i = 0; i < SECTIONS.length; i++) {
     html += sectionHtml(instrument, i);
   }
-  return html;
+  return html + customSectionHtml(instrument);
 }
 
 function instrumentHtml(instrument, hasBackButton) {
@@ -202,8 +233,16 @@ function lessonFigureWidth(figure, showMeter) {
 }
 
 function drawLessonFigure(instrument, lesson, container) {
-  const showMeter = isMeterLesson(lesson);
-  const figure = figureOf(instrument, lesson);
+  // за моите уроци малката фигура е самият първи такт
+  const isCustom = lesson.customId !== undefined;
+  const showMeter = isCustom ? lesson.timeSignature.endsWith("/8") : isMeterLesson(lesson);
+  let figure;
+  if (isCustom) {
+    // без надписите R / L — не се събират в малката картичка
+    figure = lesson.parsedExamples[0][0].map(note => Object.assign({}, note, { label: "" }));
+  } else {
+    figure = figureOf(instrument, lesson);
+  }
   drawMeasure(container, lesson, figure, {
     width: lessonFigureWidth(figure, showMeter),
     height: LESSON_FIGURE_HEIGHT,
@@ -231,4 +270,12 @@ function renderInstrument() {
   bindStudentBar();
   if (hasBackButton) $("[data-back]").onclick = () => go("home");
   connectLessonRows(instrument);
+  const newButton = $("[data-new-lesson]");
+  if (newButton) newButton.onclick = () => openEditor(null);
+  const generateButton = $("[data-generate]");
+  if (generateButton) generateButton.onclick = () => go("generator");
+  for (const view of ["record", "song", "calibrate"]) {
+    const button = $("[data-" + view + "]");
+    if (button) button.onclick = () => go(view);
+  }
 }

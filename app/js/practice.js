@@ -15,7 +15,7 @@ function exampleButtonsHtml(lesson) {
   for (let i = 0; i < lesson.parsedExamples.length; i++) {
     let classes = "mode-btn";
     if (i === state.example) classes += " active";
-    if (state.stars[state.lessonIdx + "/" + i]) classes += " star";
+    if (state.stars[starKey(lesson, state.lessonIdx, i)]) classes += " star";
     html += `<button class="${classes}" data-example="${i}">${i + 1}</button>`;
   }
   return html;
@@ -42,6 +42,8 @@ function topBarHtml(lesson) {
       <span class="muted">Пример</span>
       <div class="modes">${exampleButtonsHtml(lesson)}</div>
       <span class="muted small">Размер ${esc(sizeLabel(lesson))}</span>
+      ${lessonToolsHtml(lesson)}
+      ${micButtonHtml()}
     </div>`;
 }
 
@@ -91,7 +93,7 @@ function tilesPanelHtml() {
 }
 
 function practiceHtml(lesson, look) {
-  return topBarHtml(lesson) + stageHtml(look) + optionsHtml() + tilesPanelHtml();
+  return topBarHtml(lesson) + stageHtml(look) + optionsHtml() + calmHtml() + tilesPanelHtml();
 }
 
 /* ---------- Оживяване на бутоните ---------- */
@@ -105,14 +107,13 @@ function connectTempoSlider() {
 
 function connectSoundCheckbox() {
   $("#sound").onchange = event => {
-    state.sound = event.target.checked;
-    if (master) master.gain.value = state.sound ? SOUND_ON_VOLUME : 0;
+    setPref("sound", event.target.checked);
   };
 }
 
 function connectMetronomeCheckbox() {
   $("#metro").onchange = event => {
-    state.metronome = event.target.checked;
+    setPref("metronome", event.target.checked);
   };
 }
 
@@ -174,6 +175,9 @@ function renderPractice() {
   connectControls();
   connectModeButtons();
   connectExampleButtons();
+  connectLessonTools(lesson);
+  connectMicButton();
+  connectCalm();
   drawTiles(lesson);
   updateMeasure();
 }
@@ -191,7 +195,7 @@ function drawBig() {
     height: size.height,
     top: size.top,
     showSig: size.showSig,
-    active: state.active,
+    active: state.colors ? state.active : -1,
   });
 }
 

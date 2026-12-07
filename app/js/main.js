@@ -62,6 +62,7 @@ async function init() {
   if (!state.api) state.api = makeBrowserApi();
   try {
     await loadData();
+    await loadPrefs();
   } catch (error) {
     showLoadError(error);
     return;

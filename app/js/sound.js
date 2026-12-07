@@ -326,6 +326,18 @@ const CLICK_PITCHES = [1200, 1500, 1900];
 const CLICK_VOLUMES = [0.22, 0.3, 0.4];
 const CLICK_DECAY = 0.05;
 
+// Метрономът по време на свирене минава през свой регулатор, за да може да се спре веднага
+let metroBus = null;
+
+function playMetronome(startTime, level) {
+  if (!metroBus) {
+    metroBus = audio.createGain();
+    metroBus.gain.value = state.metronome ? 1 : 0;
+    metroBus.connect(clickBus);
+  }
+  tone(startTime, "sine", CLICK_PITCHES[level], null, CLICK_VOLUMES[level], CLICK_DECAY, metroBus);
+}
+
 // Клик на метронома. level: 0 обикновен, 1 по-висок, 2 най-висок (началото на такта)
 function playClick(startTime, level) {
   tone(startTime, "sine", CLICK_PITCHES[level], null, CLICK_VOLUMES[level], CLICK_DECAY, clickBus);

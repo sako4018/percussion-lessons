@@ -249,3 +249,31 @@ button:disabled { cursor: default; opacity: 0.4; }
   .dialog { max-width: calc(100vw - 32px); padding: 22px 20px; }
   .row-notes svg { height: 100px !important; }
 }
+
+/* Редактор на уроци */
+.editor-fields { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+.editor-fields label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+.editor-fields select, .editor-fields input[type=number] { font: inherit; padding: 11px 12px; border-radius: 14px; border: 2px solid var(--line); background: #fff; }
+.editor-fields input[type=number] { width: 100px; }
+.editor-fields .title-field { flex: 1 1 280px; max-width: 460px; }
+.editor-row { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+#editorBar { background: #fff; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 8px; }
+#editorBar svg, .tile svg { display: block; }
+.note-chip { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 6px 12px; min-width: 52px; }
+.note-chip.active { border-color: var(--accent); background: #e6f0fb; font-weight: 700; }
+.tile.incomplete { border-color: #d70015; border-style: dashed; }
+
+/* Изключени разсейващи неща */
+body.no-ball .ball, body.no-ball .hit { display: none; }
+body.no-party .controls .primary { animation: none; }
+
+/* Песен: тактовете да не са огромни, за да се виждат бутоните */
+#songBar, #songNext { max-width: 760px; margin-left: auto; margin-right: auto; }
+#songNext { max-width: 560px; }
+
+/* Редакторът: клавиатура с дължини и нотен лист */
+kbd { font: 700 11px/1 ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 2px 4px; opacity: 0.65; }
+.score { background: #fff; }
+.score-bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 8px; }
+.score-bars .tile.current { box-shadow: 0 0 0 2px var(--accent); }
+.editor-help { text-align: center; color: var(--muted); margin-bottom: 16px; }

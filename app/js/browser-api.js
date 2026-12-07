@@ -96,6 +96,22 @@ function makeBrowserApi() {
       return Object.assign({}, data.students[name]);
     },
 
+    async get_prefs() {
+      try {
+        return JSON.parse(localStorage.getItem("percussion-prefs")) || {};
+      } catch (error) {
+        return {};
+      }
+    },
+
+    async save_prefs(prefs) {
+      try {
+        localStorage.setItem("percussion-prefs", JSON.stringify(prefs));
+      } catch (error) {
+        // няма достъп до localStorage
+      }
+    },
+
     async save_progress(name, stars) {
       if (!data.students[name]) return;
       data.students[name] = Object.assign({}, stars);

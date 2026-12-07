@@ -66,10 +66,14 @@ function play() {
   const id = playId;
   updatePlayButton();
 
+  applyPrefs(); // силата на звука и метронома според ключовете
   const countInStart = audio.currentTime + COUNT_IN_DELAY;
   resetTrack();
-  scheduleCountIn(id, countInStart);
-  const firstMeasureStart = countInStart + beatsPerMeasure() * secondsPerQuarter();
+  let firstMeasureStart = countInStart;
+  if (state.countIn) {
+    scheduleCountIn(id, countInStart);
+    firstMeasureStart = countInStart + beatsPerMeasure() * secondsPerQuarter();
+  }
   scheduleMeasure(id, firstMeasureStart, state.measure);
 }
 
@@ -172,7 +176,7 @@ function scheduleMetronome(id, start) {
   const quarter = secondsPerQuarter();
   for (const click of getClicks(getLesson())) {
     const when = start + click.at * quarter;
-    if (state.metronome) playClick(when, click.level);
+    playMetronome(when, click.level); // при изключен метроном е заглушен
     if (!click.label) continue;
     runAt(when, () => {
       if (id === playId) setStatus(click.label);

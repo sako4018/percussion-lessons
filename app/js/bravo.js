@@ -2,7 +2,7 @@
 
 // Запомня напредъка и слага звезда на бутона на примера
 function markExampleDone(lessonIndex, exampleIndex) {
-  state.stars[lessonIndex + "/" + exampleIndex] = true;
+  state.stars[starKey(getLesson(), lessonIndex, exampleIndex)] = true;
   // гостът не записва нищо – отметките му важат, докато програмата е отворена
   if (state.student && !state.guest) state.api.save_progress(state.student, state.stars);
   const exampleButton = appEl.querySelector('[data-example="' + exampleIndex + '"]');
@@ -70,6 +70,10 @@ function finishLesson() {
   const lesson = getLesson();
 
   markExampleDone(lessonIndex, exampleIndex);
+  if (!state.party) {
+    setStatus("Готово ✓");
+    return;
+  }
 
   const look = lessonLook(lessonIndex);
   const nextButtonHtml = nextStepButtonHtml(instrument, lesson, lessonIndex, exampleIndex);
