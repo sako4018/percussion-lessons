@@ -2946,6 +2946,478 @@
               "8:r t16:sd:R t16:sd:L t16:sd:R t16:sd:L t16:sd:R t16:sd:L 8:r q:sd:R"
             ]
           ]
+        },
+        {
+          "id": "l51",
+          "title": "Разсвирване: контрол на осмини",
+          "learn": [
+            "Единични удари – ръцете се редуват R L",
+            "Четвъртини и осмини с еднаква сила на ударите",
+            "Темпото не се променя при смяната"
+          ],
+          "tempo": 70,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L"
+            ],
+            [
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L"
+            ],
+            [
+              "q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L"
+            ],
+            [
+              "q:sd:R q:sd:L q:sd:R",
+              "8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R",
+              "q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "q:sd:R q:sd:L q:sd:R",
+              "8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R",
+              "q:sd:L q:sd:R q:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l52",
+          "title": "Разсвирване: контрол на шестнайсетини",
+          "learn": [
+            "Осмини и шестнайсетини",
+            "Ниски и равни удари, отпуснати ръце",
+            "Броене „1 е и а“"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l53",
+          "title": "Разсвирване: контрол на триоли",
+          "learn": [
+            "Три равни удара във всяко време",
+            "Всяка следваща триола започва с другата ръка",
+            "Броене „1 три о ла“"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ],
+            [
+              "q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ],
+            [
+              "q:sd:R q:sd:L q:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L q:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L q:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "q:sd:R q:sd:L q:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l54",
+          "title": "Единични удари: осмини, триоли и шестнайсетини",
+          "learn": [
+            "Single stroke roll – R L R L",
+            "2, 3 и 4 удара в едно време",
+            "Равен звук от двете ръце"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R",
+              "16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:R 8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R",
+              "16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l55",
+          "title": "Двойни удари (RRLL): осмини и шестнайсетини",
+          "learn": [
+            "Double stroke roll – R R L L",
+            "Вторият удар да звучи колкото първия",
+            "Първо бавно, после по-бързо"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L"
+            ],
+            [
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "8:sd:R 8:sd:R 8:sd:L 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L"
+            ],
+            [
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L"
+            ],
+            [
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l56",
+          "title": "Единичен парадидъл в осмини и шестнайсетини",
+          "learn": [
+            "R L R R  L R L L",
+            "Два единични удара и един двоен",
+            "Водещата ръка се сменя"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L",
+              "8:sd:R 8:sd:L 8:sd:R 8:sd:R 8:sd:L 8:sd:R 8:sd:L 8:sd:L"
+            ],
+            [
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L"
+            ],
+            [
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L"
+            ],
+            [
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R",
+              "16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R",
+              "16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R",
+              "16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L",
+              "16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R",
+              "16:sd:L 16:sd:R 16:sd:L 16:sd:L 16:sd:R 16:sd:L 16:sd:R 16:sd:R 16:sd:L 16:sd:R 16:sd:L 16:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l57",
+          "title": "Двоен парадидъл в триоли и секстоли",
+          "learn": [
+            "R L R L R R  L R L R L L",
+            "Четири единични удара и един двоен",
+            "Първо в триоли, после в секстоли"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L"
+            ],
+            [
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L"
+            ],
+            [
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R",
+              "t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:L t8:sd:L"
+            ],
+            [
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L",
+              "s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L"
+            ]
+          ]
+        },
+        {
+          "id": "l58",
+          "title": "Парадидъл-дидъл в триоли и секстола",
+          "learn": [
+            "R L R R L L – водещата ръка не се сменя",
+            "Пример 2 и 4: с лява водеща ръка L R L L R R",
+            "Първо в триоли, после в секстоли"
+          ],
+          "tempo": 60,
+          "timeSignature": "4/4",
+          "timeSignatures": [
+            "4/4",
+            "4/4",
+            "2/4",
+            "3/4"
+          ],
+          "examples": [
+            [
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L"
+            ],
+            [
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R"
+            ],
+            [
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L",
+              "t8:sd:R t8:sd:L t8:sd:R t8:sd:R t8:sd:L t8:sd:L"
+            ],
+            [
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R",
+              "s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R s16:sd:L s16:sd:R s16:sd:L s16:sd:L s16:sd:R s16:sd:R"
+            ]
+          ]
         }
       ]
     }

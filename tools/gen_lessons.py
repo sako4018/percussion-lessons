@@ -270,6 +270,76 @@ LESSONS = [
 ]
 
 
+# ---------- Разсвирване ----------
+# Тактовете тук не са случайни. Всеки пример е (тактове, ръце): тактовете се повтарят,
+# докато станат 8, а ръцете (напр. "RRLL") се въртят подред през целия пример.
+
+W4 = "q q q q"
+W8 = " ".join(["8"] * 8)
+W16 = " ".join(["16"] * 16)
+WT = " ".join(["t8"] * 12)
+WS = " ".join(["s16"] * 24)
+# същите за 2/4 и 3/4
+W4_2, W8_2, W16_2, WT_2 = "q q", "8 8 8 8", " ".join(["16"] * 8), " ".join(["t8"] * 6)
+W4_3, W8_3, W16_3, WT_3 = "q q q", "8 8 8 8 8 8", " ".join(["16"] * 12), " ".join(["t8"] * 9)
+WS_3 = " ".join(["s16"] * 18)
+
+
+def warmup(title, learn, tempo, examples):
+    s = lesson(title, learn, tempo)
+    s["warmup"] = examples
+    return s
+
+
+def warmup_bars(pattern, hands, total):
+    out, n = [], 0
+    for i in range(BARS):
+        tokens, beats = [], F(0)
+        for t in pattern[i % len(pattern)].split():
+            beats += BEATS[t]
+            tokens.append(f"{t}:sd:{hands[n % len(hands)]}")
+            n += 1
+        assert beats == total, f"такт {i + 1} = {beats}, трябва {total}"
+        out.append(" ".join(tokens))
+    return out
+
+
+WARMUPS = [
+    warmup("Разсвирване: контрол на осмини",
+           ["Единични удари – ръцете се редуват R L", "Четвъртини и осмини с еднаква сила на ударите",
+            "Темпото не се променя при смяната"], 70,
+           [([W4, W8], "RL"), ([W4, W8, W8, W8], "RL"), ([W4_2, W8_2], "RL"), ([W4_3, W8_3], "RL")]),
+    warmup("Разсвирване: контрол на шестнайсетини",
+           ["Осмини и шестнайсетини", "Ниски и равни удари, отпуснати ръце", "Броене „1 е и а“"], 60,
+           [([W8, W16], "RL"), ([W8, W16, W16, W16], "RL"), ([W8_2, W16_2], "RL"), ([W8_3, W16_3], "RL")]),
+    warmup("Разсвирване: контрол на триоли",
+           ["Три равни удара във всяко време", "Всяка следваща триола започва с другата ръка",
+            "Броене „1 три о ла“"], 60,
+           [([W4, WT], "RL"), ([W8, WT], "RL"), ([W4_2, WT_2], "RL"), ([W4_3, WT_3], "RL")]),
+    warmup("Единични удари: осмини, триоли и шестнайсетини",
+           ["Single stroke roll – R L R L", "2, 3 и 4 удара в едно време", "Равен звук от двете ръце"], 60,
+           [([W8, WT], "RL"), ([W8, WT, W16, WT], "RL"), ([W8_2, WT_2, W16_2, WT_2], "RL"),
+            ([W8_3, WT_3, W16_3, WT_3], "RL")]),
+    warmup("Двойни удари (RRLL): осмини и шестнайсетини",
+           ["Double stroke roll – R R L L", "Вторият удар да звучи колкото първия",
+            "Първо бавно, после по-бързо"], 60,
+           [([W8], "RRLL"), ([W8, W16], "RRLL"), ([W16_2], "RRLL"), ([W16_3], "RRLL")]),
+    warmup("Единичен парадидъл в осмини и шестнайсетини",
+           ["R L R R  L R L L", "Два единични удара и един двоен", "Водещата ръка се сменя"], 60,
+           [([W8], "RLRRLRLL"), ([W16], "RLRRLRLL"), ([W16_2], "RLRRLRLL"), ([W16_3], "RLRRLRLL")]),
+    warmup("Двоен парадидъл в триоли и секстоли",
+           ["R L R L R R  L R L R L L", "Четири единични удара и един двоен",
+            "Първо в триоли, после в секстоли"], 60,
+           [([WT], "RLRLRRLRLRLL"), ([WS], "RLRLRRLRLRLL"), ([WT_2], "RLRLRRLRLRLL"),
+            ([WS_3], "RLRLRRLRLRLL")]),
+    warmup("Парадидъл-дидъл в триоли и секстола",
+           ["R L R R L L – водещата ръка не се сменя", "Пример 2 и 4: с лява водеща ръка L R L L R R",
+            "Първо в триоли, после в секстоли"], 60,
+           [([WT], "RLRRLL"), ([WS], "LRLLRR"), ([WT_2], "RLRRLL"), ([WS_3], "LRLLRR")]),
+]
+LESSONS += WARMUPS  # винаги накрая: напредъкът на учениците се пази по номера на урока
+
+
 def pool_44(s, e):
     focus = [c for g in s["focus"] for c in g]
     cells = list(dict.fromkeys(focus + s["easy"] + (s["extra"] if e >= 1 else [])))
@@ -395,6 +465,10 @@ def main():
         for e, ts in enumerate(meters):
             num, den = map(int, ts.split("/"))
             total = F(num * 4, den)
+            if "warmup" in s:
+                pattern, hands = s["warmup"][e]
+                examples.append(warmup_bars(pattern, hands, total))
+                continue
             # seed от заглавието — пренареждането на уроците не променя примерите им
             bars = s["first"] if e == 0 and s["first"] else build(s, e, random.Random(f"{s['title']}/{e}"), total)
             assert len(bars) == BARS, s["title"]
