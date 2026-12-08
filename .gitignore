@@ -7,3 +7,5 @@ progress.json
 progress.db
 progress.sql
 .venv-songs/
+meter_examples/
+my_songs/
