@@ -120,8 +120,9 @@ function restore(from, to) {
 
 /* ---------- Въвеждане ---------- */
 
-// Слага избраната фигура (удар или пауза) на мястото на курсора
-function enterPiece(rest) {
+// Слага избраната фигура (удар или пауза) на мястото на курсора.
+// mark е силата на новите удари (ползва се от R).
+function enterPiece(rest, mark) {
   const piece = EDITOR_PIECES[draft.piece];
   const bars = draft.examples[draft.example];
   let bar = draft.bar;
@@ -129,6 +130,12 @@ function enterPiece(rest) {
   // курсорът е в края на пълен такт — минаваме на следващия
   if (index === -1 && sumBeats(bars[bar]) >= draftBeats() - SMALL) {
     bar++;
+    // в песен нов такт не се прави
+    if (draft.songId !== null && bar >= bars.length) {
+      draft.error = "Това е последният такт на песента.";
+      renderEditor();
+      return;
+    }
     index = bar < bars.length && bars[bar].length > 0 ? 0 : -1;
   }
   const words = bars[bar] || [];
@@ -136,7 +143,7 @@ function enterPiece(rest) {
   const added = [];
   for (const duration of piece.durations) {
     if (rest) added.push(duration + ":" + REST_VOICE);
-    else added.push(hitWord(duration, draft.voices, before.concat(added)));
+    else added.push(withMark(hitWord(duration, draft.voices, before.concat(added)), mark));
   }
   const result = enterNotes(words, index, added, draftBeats());
   if (result === null) {
@@ -171,7 +178,7 @@ function repeatNote() {
     const next = draft.note + groupAt(editorBar(), draft.note)[1];
     draft.note = next < editorBar().length ? next : -1;
   }
-  enterPiece(parts[1] === REST_VOICE);
+  enterPiece(parts[1] === REST_VOICE, wordMark(word)); // краят на вилка не се повтаря
 }
 
 // Стрелките ← → местят курсора, и между тактовете
@@ -219,7 +226,7 @@ function drumKey(id, together) {
     if (voices.includes(id)) return;
     remember();
     const all = Object.keys(getInstrument().voices).filter(v => voices.includes(v) || v === id);
-    editorBar()[index] = hitWord(parts[0], all, editorBar().slice(0, index));
+    editorBar()[index] = withMark(hitWord(parts[0], all, editorBar().slice(0, index)), parts[3]);
     renderEditor();
     return;
   }
@@ -255,6 +262,14 @@ function handleEditorKey(event) {
     enterPiece(false);
   } else if (DRUM_KEYS[event.code]) {
     drumKey(DRUM_KEYS[event.code], event.shiftKey);
+  } else if (event.code === "KeyA") {
+    changeMark(ACCENT_MARK);
+  } else if (event.code === "KeyG") {
+    changeMark(QUIET_MARK);
+  } else if (event.code === "KeyQ") {
+    changeHairpin("c");
+  } else if (event.code === "KeyW") {
+    changeHairpin("d");
   } else if (event.code === "KeyR") {
     repeatNote();
   } else if (event.code === "ArrowLeft") {

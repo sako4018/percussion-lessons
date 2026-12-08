@@ -1,5 +1,6 @@
 import unittest
 
+from songs import song_to_drums
 from songs.song_to_drums import build_result
 
 # 100 удара в минута: едно време е 0.6 секунди
@@ -51,6 +52,23 @@ class BuildResultTest(unittest.TestCase):
     def test_no_beats(self):
         with self.assertRaises(ValueError):
             build_result(rock(0, 1), [1.0])
+
+
+class TempoTest(unittest.TestCase):
+    def test_double_and_inexact_tempo_is_fixed(self):
+        # истинско темпо 88, а "намерено" 172
+        beat = 60 / 88
+        events = []
+        for i in range(32):
+            events.append((0.2 + i * beat, "bd"))
+            events.append((0.2 + i * beat + 0.75 * beat, "sd"))
+        tracked = [i * 60 / 172 for i in range(64)]
+        self.assertEqual(song_to_drums.build_result(events, tracked)["tempo"], 88)
+
+    def test_uneven_hits_keep_tracked_beats(self):
+        events = [(i * 0.5 + (i * 0.173) % 0.4, "sd") for i in range(40)]
+        tracked = [i * 0.5 for i in range(45)]
+        self.assertEqual(song_to_drums.refine_beats(events, tracked), tracked)
 
 
 if __name__ == "__main__":

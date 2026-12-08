@@ -8,6 +8,7 @@
     done     — кой ученик кой пример е изсвирил докрай и кога (урок и пример се броят от 0)
     settings — общи настройки, засега само последно избраният ученик ("last")
     custom_lessons — уроците, направени с редактора (самият урок е текст във формат JSON)
+    songs — запазените песни: име, файл в папка my_songs и разпознатите ноти (JSON)
 
 След всяка промяна програмата сама записва и progress.sql — същите данни като файл за MySQL,
 като „Export“ от phpMyAdmin. Ако искаш да ги видиш там: XAMPP → phpMyAdmin → Import → progress.sql.
@@ -15,6 +16,7 @@
 import base64
 import json
 import mimetypes
+import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -34,6 +36,9 @@ OLD_NAME = "Без име"  # ученикът, който получава от
 # Напредъкът се пази по номер на урока. Готовите уроци са 0, 1, 2…, а моите започват от 1000,
 # за да не се разместват тикчетата, когато се добави или изтрие урок.
 CUSTOM_START = 1000
+
+# Тук се пазят копия на запазените песни (не се качват в GitHub)
+SONGS_FOLDER = FOLDER / "my_songs"
 
 # Барабаните от комплекта (за уроците от песни). Малкият барабан "sd" си остава първи.
 KIT_VOICES = {
@@ -73,6 +78,13 @@ def connect():
     db.execute("""
         CREATE TABLE IF NOT EXISTS custom_lessons (
             id   INTEGER PRIMARY KEY AUTOINCREMENT,
+            data TEXT NOT NULL
+        )""")
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS songs (
+            id   INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            file TEXT NOT NULL,
             data TEXT NOT NULL
         )""")
     return db
@@ -123,6 +135,7 @@ def export_sql():
     ).fetchall()
     settings = db.execute("SELECT key, value FROM settings ORDER BY key").fetchall()
     custom = db.execute("SELECT id, data FROM custom_lessons ORDER BY id").fetchall()
+    songs = db.execute("SELECT id, name, file, data FROM songs ORDER BY id").fetchall()
     db.close()
 
     now = datetime.now().strftime("%d.%m.%Y в %H:%M")
@@ -221,6 +234,28 @@ def export_sql():
         rows = []
         for lesson_id, data in custom:
             rows.append("(" + str(lesson_id) + ", " + sql_text(data) + ")")
+        lines.append(",\n".join(rows) + ";")
+        lines.append("")
+
+    lines += [
+        "-- --------------------------------------------------------",
+        "-- Структура на таблица `songs` — запазените песни (самите файлове са в папка my_songs)",
+        "",
+        "DROP TABLE IF EXISTS `songs`;",
+        "CREATE TABLE `songs` (",
+        "  `id` int(11) NOT NULL,",
+        "  `name` varchar(255) NOT NULL,",
+        "  `file` varchar(255) NOT NULL,",
+        "  `data` mediumtext NOT NULL,",
+        "  PRIMARY KEY (`id`)",
+        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;",
+        "",
+    ]
+    if songs:
+        lines.append("INSERT INTO `songs` (`id`, `name`, `file`, `data`) VALUES")
+        rows = []
+        for song_id, name, file, data in songs:
+            rows.append("(" + str(song_id) + ", " + sql_text(name) + ", " + sql_text(file) + ", " + sql_text(data) + ")")
         lines.append(",\n".join(rows) + ";")
         lines.append("")
 
@@ -388,7 +423,86 @@ class Api:
             self._song = {"state": "error", "message": str(error), "result": None}
 
     def song_progress(self):
-        return self._song
+        """Докъде е стигнало разпознаването. Ударите си остават тук, към екрана отива само размерът."""
+        result = self._song["result"]
+        if result is not None:
+            result = {key: result[key] for key in ("name", "meter", "sure", "meters", "also")}
+        return {"state": self._song["state"], "message": self._song["message"], "result": result}
+
+    def song_write(self, meter):
+        """Втората стъпка: пише нотите в избрания размер."""
+        from songs.song_to_drums import build_result
+
+        found = self._song["result"]
+        if found is None:
+            return {"error": "Първо разпознай песента."}
+        try:
+            result = build_result(found["events"], found["beats"], meter)
+        except ValueError as error:
+            return {"error": str(error)}
+        result["name"] = found["name"]
+        return result
+
+    def song_save(self, result):
+        """Копира песента в my_songs и записва нотите. Връща номера ѝ или null."""
+        if self._song_path is None or not self._song_path.exists():
+            return None
+        keys = ("tempo", "bars", "barTimes", "meter", "timeSignature", "parts")
+        data = json.dumps({key: result.get(key) for key in keys}, ensure_ascii=False)
+        SONGS_FOLDER.mkdir(exist_ok=True)
+        with connect() as db:
+            song_id = db.execute("INSERT INTO songs (name, file, data) VALUES (?, '', ?)",
+                                 (result["name"], data)).lastrowid
+            file = str(song_id) + self._song_path.suffix.lower()
+            shutil.copyfile(self._song_path, SONGS_FOLDER / file)  # при грешка записът се отменя
+            db.execute("UPDATE songs SET file = ? WHERE id = ?", (file, song_id))
+        export_sql()
+        return song_id
+
+    def song_list(self):
+        with connect() as db:
+            rows = db.execute("SELECT id, name FROM songs ORDER BY id").fetchall()
+        songs = []
+        for song_id, name in rows:
+            songs.append({"id": song_id, "name": name})
+        return songs
+
+    def song_open(self, song_id):
+        """Отваря запазена песен: връща нотите ѝ или null, ако файлът го няма."""
+        with connect() as db:
+            row = db.execute("SELECT name, file, data FROM songs WHERE id = ?", (song_id,)).fetchone()
+        if row is None or not (SONGS_FOLDER / row[1]).is_file():
+            return None
+        self._song_path = SONGS_FOLDER / row[1]
+        result = json.loads(row[2])
+        result["name"] = row[0]
+        result["id"] = song_id
+        return result
+
+    def song_update(self, song_id, bars):
+        """Записва поправените ноти. Броят тактове трябва да е същият (вързани са с barTimes)."""
+        with connect() as db:
+            row = db.execute("SELECT data FROM songs WHERE id = ?", (song_id,)).fetchone()
+            if row is None:
+                return False
+            data = json.loads(row[0])
+            if len(bars) != len(data["bars"]):
+                return False
+            data["bars"] = bars
+            db.execute("UPDATE songs SET data = ? WHERE id = ?",
+                       (json.dumps(data, ensure_ascii=False), song_id))
+        export_sql()
+        return True
+
+    def song_delete(self, song_id):
+        with connect() as db:
+            row = db.execute("SELECT file FROM songs WHERE id = ?", (song_id,)).fetchone()
+            if row is None:
+                return
+            db.execute("DELETE FROM songs WHERE id = ?", (song_id,))
+        if row[0]:
+            (SONGS_FOLDER / row[0]).unlink(missing_ok=True)
+        export_sql()
 
     def song_audio(self):
         """Самата песен като data: адрес, за да я свири страницата."""

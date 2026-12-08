@@ -8,7 +8,7 @@ const EDITOR_PREVIEW_DELAY = 0.15;
 const EDITOR_TILES_PER_PAGE = 32; // в дълъг урок рисуваме само толкова тактове наведнъж
 // размерът на един такт от нотния лист и колко близо трябва да е кликът до нотата
 const SCORE_BAR_WIDTH = 460;
-const SCORE_BAR_HEIGHT = 140;
+const SCORE_BAR_HEIGHT = 150;
 const SCORE_BAR_TOP = 25;
 const SCORE_CLICK_DISTANCE = 25;
 
@@ -58,6 +58,7 @@ function canEditLessons() {
 function openEditor(lesson) {
   draft = {
     id: null,
+    songId: null,     // поправят се нотите на запазена песен (тактовете са точно толкова)
     title: "",
     meter: 2, // 4/4
     tempo: 60,
@@ -68,6 +69,7 @@ function openEditor(lesson) {
     piece: 2,         // избраната дължина (номер в EDITOR_PIECES) — четвъртина
     undo: [],         // за ⌘Z
     redo: [],
+    hairpin: null,    // започната вилка, чакаща последната си нота
     voices: [snareVoice()], // барабаните за следващите ноти
     error: "",
   };
@@ -114,6 +116,13 @@ function editorBar() {
 function parseWords(words) {
   const instrument = getInstrument();
   return words.map(word => parseNote(word, instrument));
+}
+
+// Всички тактове на примера, разчетени, с вилките — за рисуване и чуване
+function parsedDraftBars() {
+  const bars = draft.examples[draft.example].map(parseWords);
+  applyHairpins(bars);
+  return bars;
 }
 
 // Колко четвъртини трябва да има един такт
@@ -176,7 +185,7 @@ function toggleVoice(id) {
     const voices = toggledVoices(old, id);
     if (voices !== old) {
       remember();
-      words[draft.note] = hitWord(parts[0], voices, words.slice(0, draft.note));
+      words[draft.note] = withMark(hitWord(parts[0], voices, words.slice(0, draft.note)), parts[3]);
     }
   }
   renderEditor();
@@ -188,8 +197,62 @@ function changeHand(index) {
   if (parts[1] !== snareVoice()) return;
   const next = parts[2] === "R" ? "L" : parts[2] === "L" ? "" : "R";
   remember();
-  editorBar()[index] = parts[0] + ":" + parts[1] + ":" + next;
+  editorBar()[index] = withMark(parts[0] + ":" + parts[1] + ":" + next, parts[3]);
   renderEditor();
+}
+
+// „Акцент“ и „Тихо“: за избраната нота или последната; второ натискане маха
+function changeMark(mark) {
+  const index = currentNote();
+  if (index < 0 || editorBar()[index].split(":")[1] === REST_VOICE) return;
+  remember();
+  editorBar()[index] = toggledMark(editorBar()[index], mark);
+  renderEditor();
+}
+
+// „Кресчендо“ / „Декресчендо“: избираш първата нота и натискаш, после последната и пак.
+// Върху нота, която вече е под вилка, я маха.
+function changeHairpin(type) {
+  const index = currentNote();
+  if (index < 0) return;
+  const bars = draft.examples[draft.example];
+  const number = noteNumber(bars, draft.bar, index);
+  const pending = draft.hairpin;
+  if (pending && pending.example === draft.example && pending.number !== number) {
+    const before = snapshot();
+    const start = Math.min(pending.number, number);
+    if (addHairpin(bars, start, Math.max(pending.number, number), pending.type)) {
+      draft.undo.push(before);
+      draft.redo = [];
+      draft.error = "";
+    } else {
+      draft.error = "Тук вече има кресчендо или декресчендо.";
+    }
+    draft.hairpin = null;
+  } else if (findHairpins(bars).some(h => number >= h.start && number <= h.end)) {
+    remember();
+    removeHairpin(bars, number);
+    draft.hairpin = null;
+    draft.error = "";
+  } else if (editorBar()[index].split(":")[1] !== REST_VOICE) {
+    draft.hairpin = { type: type, example: draft.example, number: number };
+    draft.error = "Сега кликни последната нота и натисни пак „" +
+      (type === "c" ? "Кресчендо" : "Декресчендо") + "“.";
+  }
+  renderEditor();
+}
+
+// Двата бутона за силата; натиснат е този, който нотата има
+function markButtonsHtml() {
+  const index = currentNote();
+  const word = index < 0 ? "" : editorBar()[index];
+  const disabled = word === "" || word.split(":")[1] === REST_VOICE ? "disabled" : "";
+  const accent = wordMark(word) === ACCENT_MARK ? "active" : "";
+  const quiet = wordMark(word) === QUIET_MARK ? "active" : "";
+  return `<button class="note-chip ${accent}" data-accent ${disabled}><kbd>A</kbd> Акцент</button>
+      <button class="note-chip ${quiet}" data-quiet ${disabled}><kbd>G</kbd> Тихо</button>
+      <button class="note-chip" data-hairpin="c" ${word === "" ? "disabled" : ""}><kbd>Q</kbd> Кресчендо &lt;</button>
+      <button class="note-chip" data-hairpin="d" ${word === "" ? "disabled" : ""}><kbd>W</kbd> Декресчендо &gt;</button>`;
 }
 
 // Удар <-> пауза със същата дължина
@@ -224,6 +287,7 @@ function selectBar(index) {
 
 // copy = true прави копие на текущия такт, иначе празен
 function addBar(copy) {
+  if (draft.songId !== null) return;
   remember();
   const bars = draft.examples[draft.example];
   const words = copy ? editorBar().slice() : [];
@@ -232,6 +296,7 @@ function addBar(copy) {
 }
 
 function deleteBar() {
+  if (draft.songId !== null) return;
   remember();
   const bars = draft.examples[draft.example];
   if (bars.length === 1) bars[0] = [];
@@ -245,12 +310,14 @@ function selectExample(index) {
 }
 
 function addExample() {
+  if (draft.songId !== null) return;
   remember();
   draft.examples.push([[]]);
   selectExample(draft.examples.length - 1);
 }
 
 function deleteExample() {
+  if (draft.songId !== null) return;
   remember();
   draft.examples.splice(draft.example, 1);
   selectExample(Math.max(0, draft.example - 1));
@@ -277,10 +344,10 @@ function previewExample() {
   const lesson = draftLesson();
   const quarter = 60 / draft.tempo;
   let barStart = audio.currentTime + EDITOR_PREVIEW_DELAY;
-  for (const words of draft.examples[draft.example]) {
+  for (const notes of parsedDraftBars()) {
     for (const click of getClicks(lesson)) playClick(barStart + click.at * quarter, click.level);
     let position = 0;
-    for (const note of parseWords(words)) {
+    for (const note of notes) {
       playNote(note, barStart + position * quarter, 1);
       position += note.beats;
     }
@@ -293,11 +360,12 @@ function previewExample() {
 
 // Първият проблем, заради който урокът не може да се запише (или "")
 function draftProblem() {
-  if (draft.title.trim() === "") return "Напиши заглавие на урока.";
+  const isSong = draft.songId !== null;
+  if (!isSong && draft.title.trim() === "") return "Напиши заглавие на урока.";
   for (let e = 0; e < draft.examples.length; e++) {
     for (let b = 0; b < draft.examples[e].length; b++) {
       if (isBarFull(draft.examples[e][b])) continue;
-      const place = "Пример " + (e + 1) + ", такт " + (b + 1);
+      const place = isSong ? "Такт " + (b + 1) : "Пример " + (e + 1) + ", такт " + (b + 1);
       if (totalBeats(parseWords(draft.examples[e][b])) > draftBeats()) {
         return place + " има повече ноти, отколкото побира размерът.";
       }
@@ -328,6 +396,10 @@ async function saveDraft() {
   draft.error = draftProblem();
   if (draft.error) {
     renderEditor();
+    return;
+  }
+  if (draft.songId !== null) {
+    await saveSongNotes();
     return;
   }
   const lesson = draftLesson();
@@ -456,25 +528,37 @@ function editorHtml() {
   const deleteExampleButton = draft.examples.length > 1
     ? `<button class="back" data-delete-example>Изтрий примера</button>` : "";
 
-  return `
-    <div class="topbar">
-      <button class="back" data-back>‹ Отказ</button>
-      <b class="lesson-name">${draft.id === null ? "Нов урок" : "Редактиране на урок"}</b>
-      <button class="primary" data-save>Запази урока</button>
-    </div>
-    <div class="editor-fields">
-      <label class="title-field">Заглавие
-        <input class="name-input" id="edTitle" maxlength="80" value="${esc(draft.title)}" autocomplete="off">
-      </label>
-      <label>Размер <select id="edMeter">${meters}</select></label>
-      <label>Темпо <input type="number" id="edTempo" min="${EDITOR_MIN_TEMPO}" max="${EDITOR_MAX_TEMPO}" value="${draft.tempo}"></label>
-    </div>
+  // при песен заглавието, размерът и темпото са заключени, а тактовете не се добавят и трият
+  const isSong = draft.songId !== null;
+  const locked = isSong ? "disabled" : "";
+  let heading = draft.id === null ? "Нов урок" : "Редактиране на урок";
+  if (isSong) heading = "Поправяне на нотите";
+  const examplesRow = isSong ? "" : `
     <div class="editor-row">
       <span class="muted">Пример</span>
       <div class="modes">${examples}</div>
       ${addExampleButton}
       ${deleteExampleButton}
+    </div>`;
+  const barButtons = isSong ? "" : `
+      <button class="pill" data-add-bar>+ Празен такт</button>
+      <button class="pill" data-copy-bar>Копирай такта</button>
+      <button class="pill" data-delete-bar>Изтрий такта</button>`;
+
+  return `
+    <div class="topbar">
+      <button class="back" data-back>‹ Отказ</button>
+      <b class="lesson-name">${heading}</b>
+      <button class="primary" data-save>${isSong ? "Запази нотите" : "Запази урока"}</button>
     </div>
+    <div class="editor-fields">
+      <label class="title-field">Заглавие
+        <input class="name-input" id="edTitle" ${locked} maxlength="80" value="${esc(draft.title)}" autocomplete="off">
+      </label>
+      <label>Размер <select id="edMeter" ${locked}>${meters}</select></label>
+      <label>Темпо <input type="number" id="edTempo" ${locked} min="${EDITOR_MIN_TEMPO}" max="${EDITOR_MAX_TEMPO}" value="${draft.tempo}"></label>
+    </div>
+    ${examplesRow}
     <div class="editor-row keypad">${pieces}</div>
     <div class="editor-row">
       <button class="primary" data-enter><kbd>Enter</kbd> Удар</button>
@@ -482,15 +566,14 @@ function editorHtml() {
       <button class="pill" data-delete-note><kbd>⌫</kbd> Изтрий</button>
       <button class="pill" data-undo ${draft.undo.length ? "" : "disabled"}><kbd>⌘Z</kbd> Назад</button>
       <button class="pill" data-redo ${draft.redo.length ? "" : "disabled"}>Напред</button>
+      ${markButtonsHtml()}
       ${noteTools}
     </div>
     ${drums}
     <p class="error student-error">${esc(draft.error)}</p>
     <div class="panel score">${pages}<div class="score-bars">${tiles}</div></div>
     <div class="editor-row">
-      <button class="pill" data-add-bar>+ Празен такт</button>
-      <button class="pill" data-copy-bar>Копирай такта</button>
-      <button class="pill" data-delete-bar>Изтрий такта</button>
+      ${barButtons}
       <button class="primary" data-preview><kbd>Интервал</kbd> Чуй</button>
     </div>
     <details class="editor-help">
@@ -501,6 +584,8 @@ function editorHtml() {
       <kbd>⌘Z</kbd> назад · <kbd>⇧⌘Z</kbd> напред</p>
       <p><kbd>←</kbd><kbd>→</kbd> курсор · <kbd>↑</kbd><kbd>↓</kbd> ръка R / L · <kbd>Esc</kbd> махни избора ·
       <kbd>Интервал</kbd> чуй / спри</p>
+      <p><kbd>A</kbd> акцент · <kbd>G</kbd> тиха нота (за избраната или последната)</p>
+      <p><kbd>Q</kbd> кресчендо · <kbd>W</kbd> декресчендо: на първата нота, после на последната</p>
       <p>Барабани: <kbd>S</kbd> малък · <kbd>K</kbd> каса · <kbd>H</kbd> хай-хет · <kbd>T</kbd> том ·
       <kbd>C</kbd> чинел · със <kbd>⇧</kbd> — заедно с предишния</p>
     </details>`;
@@ -511,6 +596,7 @@ function editorHtml() {
 function drawEditorNotes() {
   const lesson = draftLesson();
   const places = {};
+  const parsed = parsedDraftBars();
   for (const tile of appEl.querySelectorAll("[data-bar]")) {
     const i = Number(tile.dataset.bar);
     const barWords = draft.examples[draft.example][i];
@@ -525,7 +611,7 @@ function drawEditorNotes() {
       fitSvgToWidth(box, options.width, options.height);
       places[i] = { xs: [] };
     } else {
-      places[i] = drawMeasure(box, lesson, parseWords(barWords), options);
+      places[i] = drawMeasure(box, lesson, parsed[i], options);
     }
   }
   return places;
@@ -578,7 +664,7 @@ function renderEditor() {
     event.target.value = draft.tempo;
   };
 
-  onClickAll("[data-back]", () => go("instrument"));
+  onClickAll("[data-back]", () => go(draft.songId === null ? "instrument" : "song"));
   onClickAll("[data-save]", saveDraft);
   onClickAll("[data-ex]", button => selectExample(Number(button.dataset.ex)));
   onClickAll("[data-add-example]", addExample);
@@ -591,6 +677,9 @@ function renderEditor() {
   onClickAll("[data-voice]", button => toggleVoice(button.dataset.voice));
   onClickAll("[data-page]", button => selectBar(Number(button.dataset.page)));
   onClickAll("[data-torest]", toggleRest);
+  onClickAll("[data-accent]", () => changeMark(ACCENT_MARK));
+  onClickAll("[data-quiet]", () => changeMark(QUIET_MARK));
+  onClickAll("[data-hairpin]", button => changeHairpin(button.dataset.hairpin));
   onClickAll("[data-delete-note]", deleteNote);
   onClickAll("[data-piece]", button => choosePiece(Number(button.dataset.piece)));
   onClickAll("[data-add-bar]", () => addBar(false));
