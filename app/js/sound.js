@@ -309,17 +309,25 @@ function noise(startTime, filterType, frequency, peak, decay) {
   startSource(source, startTime, decay);
 }
 
-// Звуците, които могат да се посочат в "sound" на удар в lessons.json
+// Звуците, които могат да се посочат в "sound" на удар в lessons.json.
+// force: 1 обикновен удар, повече за акцент, по-малко за тиха нота.
+// loudness (силни/слаби времена) важи само за малкия барабан.
 const SOUNDS = {
-  kick: startTime => tone(startTime, "sine", 150, 40, 1, 0.35),
-  snare: (startTime, loudness) => playSnare(startTime, loudness),
-  hihat: startTime => noise(startTime, "highpass", 7000, 0.3, 0.05),
-  crash: startTime => noise(startTime, "highpass", 4500, 0.35, 1.2),
-  tom_high: startTime => tone(startTime, "sine", 230, 150, 0.8, 0.3),
-  tom_floor: startTime => tone(startTime, "sine", 120, 75, 0.9, 0.45),
-  dum: startTime => { tone(startTime, "sine", 110, 65, 1, 0.5); noise(startTime, "lowpass", 400, 0.3, 0.08); },
-  tek: startTime => { noise(startTime, "bandpass", 3500, 0.9, 0.06); tone(startTime, "sine", 900, 600, 0.25, 0.05); },
-  ka: startTime => noise(startTime, "bandpass", 3000, 0.55, 0.05),
+  kick: (startTime, loudness, force = 1) => tone(startTime, "sine", 150, 40, force, 0.35),
+  snare: (startTime, loudness, force = 1) => playSnare(startTime, loudness * force),
+  hihat: (startTime, loudness, force = 1) => noise(startTime, "highpass", 7000, 0.3 * force, 0.05),
+  crash: (startTime, loudness, force = 1) => noise(startTime, "highpass", 4500, 0.35 * force, 1.2),
+  tom_high: (startTime, loudness, force = 1) => tone(startTime, "sine", 230, 150, 0.8 * force, 0.3),
+  tom_floor: (startTime, loudness, force = 1) => tone(startTime, "sine", 120, 75, 0.9 * force, 0.45),
+  dum: (startTime, loudness, force = 1) => {
+    tone(startTime, "sine", 110, 65, force, 0.5);
+    noise(startTime, "lowpass", 400, 0.3 * force, 0.08);
+  },
+  tek: (startTime, loudness, force = 1) => {
+    noise(startTime, "bandpass", 3500, 0.9 * force, 0.06);
+    tone(startTime, "sine", 900, 600, 0.25 * force, 0.05);
+  },
+  ka: (startTime, loudness, force = 1) => noise(startTime, "bandpass", 3000, 0.55 * force, 0.05),
 };
 
 const CLICK_PITCHES = [1200, 1500, 1900];

@@ -21,6 +21,8 @@ const STRONG_VELOCITY = 1;         // сила на удара на силнит
 const WEAK_VELOCITY = 0.84;        // по-меко между тях
 const VELOCITY_JITTER = 0.06;      // лека случайна разлика
 const POSITION_DIGITS = 4;         // позициите се сравняват като текст, закръглени така
+const ACCENT_FORCE = 2.2;          // акцент: толкова пъти по-силно
+const QUIET_FORCE = 0.2;           // тиха нота: толкова пъти по-слабо
 
 // След последната нота листът минава на следващия такт малко по-късно — колкото да се види ударът
 function switchDelay(duration) {
@@ -146,9 +148,18 @@ function scheduleNotes(id, start, end, measure) {
   return lastNoteTime;
 }
 
+// Колко по-силно или по-слабо звучи нота с тази сила
+function forceOf(mark) {
+  if (mark === ACCENT_MARK) return ACCENT_FORCE;
+  if (mark === QUIET_MARK) return QUIET_FORCE;
+  return 1;
+}
+
 function playNote(note, when, velocity) {
+  // под вилка силата се мени постепенно; акцентът върху нея не минава горната граница
+  const force = Math.min(ACCENT_FORCE, forceOf(note.mark) * (note.ramp || 1));
   for (const voice of note.voices) {
-    if (SOUNDS[voice.sound]) SOUNDS[voice.sound](when, velocity);
+    if (SOUNDS[voice.sound]) SOUNDS[voice.sound](when, velocity, force);
   }
 }
 

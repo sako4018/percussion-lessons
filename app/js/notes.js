@@ -28,6 +28,7 @@ function drawMeasure(el, lesson, notesData, options) {
   drawVoice(context, stave, notes, meter);
   for (const beam of beams) beam.setContext(context).draw();
   for (const tuplet of tuplets) tuplet.setContext(context).draw();
+  drawHairpins(context, stave, notesData, notes);
 
   fitSvgToWidth(el, options.width, options.height);
 
@@ -35,6 +36,26 @@ function drawMeasure(el, lesson, notesData, options) {
     xs: noteCenters(notes),
     landY: landingHeight(stave, tuplets),
   };
+}
+
+const HAIRPIN_BELOW = 32; // колко под петолинието е вилката
+const HAIRPIN_HALF = 6;   // половината от най-широкото ѝ отваряне
+
+// Вилката се рисува на парчета под всяка нота, за да може да минава през няколко такта
+function drawHairpins(context, stave, notesData, notes) {
+  const y = stave.getYForLine(4) + HAIRPIN_BELOW;
+  for (let i = 0; i < notesData.length; i++) {
+    const hairpin = notesData[i].hairpin;
+    if (!hairpin) continue;
+    const left = notes[i].getAbsoluteX();
+    const right = i + 1 < notes.length ? notes[i + 1].getAbsoluteX() : stave.getNoteEndX();
+    for (const side of [-1, 1]) {
+      context.beginPath();
+      context.moveTo(left, y + side * HAIRPIN_HALF * hairpin.from);
+      context.lineTo(right, y + side * HAIRPIN_HALF * hairpin.to);
+      context.stroke();
+    }
+  }
 }
 
 function createContext(el, width, height) {
@@ -73,6 +94,7 @@ function createStaveNote(noteData) {
   });
   if (noteData.dotted) VF.Dot.buildAndAttach([note], { all: true });
   if (noteData.label) addLabel(note, noteData.label);
+  addMark(note, noteData.mark);
   return note;
 }
 
@@ -86,6 +108,14 @@ function durationCodeOf(noteData) {
   if (noteData.dotted) code += "d";
   if (noteData.rest) code += "r";
   return code;
+}
+
+// акцент: ">" над нотата; тиха нота: в скоби
+function addMark(note, mark) {
+  if (mark === ACCENT_MARK) {
+    note.addModifier(new VF.Articulation("a>").setPosition(VF.Modifier.Position.ABOVE), 0);
+  }
+  if (mark === QUIET_MARK) VF.Parenthesis.buildAndAttach([note]);
 }
 
 // надпис под нотата (R / L)
